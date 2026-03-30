@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Streaks | Autopilot</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <script>
+        window.tailwindConfig = {
+            darkMode:"class",
+            theme:{extend:{colors:{"primary-container":"#2d1c7f","secondary-container":"#5211c5","surface-container-high":"#27283c","surface-container-low":"#191a2c","on-surface-variant":"#c9c4d4","outline-variant":"#474552"},fontFamily:{"headline":["Manrope"],"body":["Inter"]},borderRadius:{"full":"9999px"}}}
+        };
+        tailwind.config = window.tailwindConfig;
+    </script>
+    <style>
+        /* Fire pulse animation */
+        @keyframes firePulse {
+            0%,100%{transform:scale(1) rotate(-2deg);}
+            50%{transform:scale(1.1) rotate(2deg);}
+        }
+        .fire-emoji { animation: firePulse 1.8s ease-in-out infinite; display:inline-block; }
+
+        /* Streak number pop */
+        @keyframes popIn {
+            0%{transform:scale(0.5);opacity:0;}
+            70%{transform:scale(1.1);}
+            100%{transform:scale(1);opacity:1;}
+        }
+        .pop-in { animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1) both; }
+
+        /* Check-in button pulse */
+        @keyframes btnPulse {
+            0%,100%{box-shadow:0 0 0 0 rgba(117,70,232,0.4);}
+            50%{box-shadow:0 0 0 16px rgba(117,70,232,0);}
+        }
+        .checkin-pulse { animation: btnPulse 2s ease-in-out infinite; }
+
+        /* Badge unlock flash */
+        @keyframes badgeFlash {
+            0%{background:rgba(200,179,246,0.3);}
+            50%{background:rgba(200,179,246,0.08);}
+            100%{background:rgba(200,179,246,0.05);}
+        }
+        .badge-unlock { animation: badgeFlash 1s ease both; }
+
+        /* Week dot states */
+        .day-dot { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; transition:all 0.2s; }
+        .day-dot.done { background:linear-gradient(135deg,#2D1C7F,#7546E8); color:white; }
+        .day-dot.today { background:rgba(117,70,232,0.2); border:2px solid #7546E8; color:#C8B3F6; }
+        .day-dot.missed { background:#1D1E31; color:#474552; }
+        .day-dot.future { background:rgba(29,30,49,0.4); color:#474552; border:1px dashed #474552; }
+
+        /* Progress bar shimmer */
+        @keyframes shimmer {
+            0%{background-position:-200% center;}
+            100%{background-position:200% center;}
+        }
+        .progress-shimmer {
+            background:linear-gradient(90deg,#2D1C7F,#7546E8,#C8B3F6,#7546E8,#2D1C7F);
+            background-size:200% auto;
+            animation:shimmer 3s linear infinite;
+        }
+
+        @keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+        .slide-up{animation:slideUp .4s cubic-bezier(.22,1,.36,1) both;}
+        .slide-up-2{animation:slideUp .4s .1s cubic-bezier(.22,1,.36,1) both;}
+        .slide-up-3{animation:slideUp .4s .2s cubic-bezier(.22,1,.36,1) both;}
+        .slide-up-4{animation:slideUp .4s .3s cubic-bezier(.22,1,.36,1) both;}
+
+        /* Badge card */
+        .badge-card { background:rgba(200,179,246,0.05); border:1px solid rgba(200,179,246,0.1); border-radius:1.25rem; padding:16px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; transition:all 0.2s; }
+        .badge-card.earned { background:rgba(117,70,232,0.12); border-color:rgba(117,70,232,0.3); }
+        .badge-card.locked { opacity:0.4; filter:grayscale(1); }
+    </style>
+</head>
+<body class="font-body bg-[#0b0c1e] text-white min-h-screen pb-32 antialiased">
+
+<!-- HEADER -->
+<header class="w-full sticky top-0 bg-[#0b0c1e]/90 backdrop-blur-md z-50 border-b border-white/5">
+    <div class="flex justify-between items-center px-5 py-4 max-w-2xl mx-auto">
+        <button onclick="window.location.href='../../index.html'" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center active:scale-90 transition-transform">
+            <span class="material-symbols-outlined text-[#C8B3F6]">arrow_back</span>
+        </button>
+        <span class="font-headline font-black tracking-widest text-[#C8B3F6] uppercase text-base">Autopilot</span>
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-[#C8B3F6]/20">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI8M0oFQWt1M2a39JtsCW4IN1IP6PbMRjldSrJVSOo5Ntft2RPEK-2xNtReKtUKJik4KP-zWPil0Y-KVOpwMrOT3LbNldjLWpmx5Z4VpnrYfM94JIqwUEqChTk87OpgUqQ90cj3NN8LwAQykdqHFme_w-1yRT50mgCCCZ6M1uNEOxpw3WYvgHFJRudD-Ur7bpO_pEDnY4-U7m05frrieOOY3Z0-ecTMT-U1whqBTrLJ0NesRGhJOOPRYefrCD372SqUbOn7FBTV891" class="w-full h-full object-cover"/>
+        </div>
+    </div>
+</header>
+
+<main class="px-5 max-w-2xl mx-auto pt-6 space-y-6">
+
+    <!-- ── STREAK HERO ── -->
+    <section class="slide-up bg-gradient-to-br from-[#1a1035] to-[#1d1e31] border border-[#7546E8]/25 rounded-[1.5rem] p-6 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-[#7546E8]/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <p class="text-[#C8B3F6]/60 text-xs font-bold uppercase tracking-widest">Current Streak</p>
+                <div class="flex items-end gap-3 mt-1">
+                    <span id="streak-count" class="font-headline font-extrabold text-6xl text-white pop-in">7</span>
+                    <span class="fire-emoji text-4xl mb-1">🔥</span>
+                </div>
+                <p class="text-on-surface-variant text-sm mt-1">days of consistent saving</p>
+            </div>
+            <div class="text-right">
+                <div class="bg-[#7546E8]/20 rounded-2xl px-4 py-3 border border-[#7546E8]/30">
+                    <p class="text-[#C8B3F6]/60 text-[10px] font-bold uppercase tracking-wider">Best</p>
+                    <p class="text-white font-headline font-extrabold text-2xl" id="streak-best">21</p>
+                    <p class="text-[#C8B3F6]/60 text-[10px]">days</p>
+                </div>
+            </div>
+        </div>
+        <!-- Weekly dots -->
+        <div class="flex items-center justify-between mt-4">
+            <div id="week-dots" class="flex gap-2 w-full justify-between"></div>
+        </div>
+    </section>
+
+    <!-- ── DAILY CHECK-IN ── -->
+    <section class="slide-up-2">
+        <div id="checkin-done" class="hidden bg-gradient-to-br from-[#1a4d3a]/60 to-[#1d2e1e]/60 border border-green-500/30 rounded-[1.5rem] p-6 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-green-400 text-3xl" style="font-variation-settings:'FILL' 1">check_circle</span>
+            </div>
+            <div>
+                <p class="text-white font-headline font-bold text-lg">Streak saved! ✅</p>
+                <p class="text-green-400/80 text-sm">You've logged today. Come back tomorrow to keep it going.</p>
+            </div>
+        </div>
+        <div id="checkin-pending" class="bg-[#1D1E31] border border-[#474552]/30 rounded-[1.5rem] p-6 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-full bg-[#7546E8]/20 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[#C8B3F6] text-3xl">savings</span>
+                </div>
+                <div>
+                    <p class="text-white font-headline font-bold text-base">Did you save today?</p>
+                    <p class="text-on-surface-variant text-xs mt-0.5">Log it to keep your 🔥 streak alive</p>
+                </div>
+            </div>
+            <button onclick="doCheckin()" id="checkin-btn" class="checkin-pulse shrink-0 px-5 py-3 rounded-full bg-gradient-to-br from-[#2D1C7F] to-[#7546E8] text-white font-headline font-bold text-sm active:scale-90 transition-transform whitespace-nowrap">
+                Check In ✓
+            </button>
+        </div>
+    </section>
+
+    <!-- ── WEEKLY GOAL PROGRESS ── -->
+    <section class="slide-up-3 bg-[#1D1E31] border border-[#474552]/30 rounded-[1.5rem] p-6 space-y-4">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-[#C8B3F6]/60 text-xs font-bold uppercase tracking-widest">This Week's Goal</p>
+                <p class="text-white font-headline font-extrabold text-2xl mt-0.5">₹<span id="week-saved">8,200</span> <span class="text-on-surface-variant font-normal text-base">/ ₹<span id="week-target">12,000</span></span></p>
+            </div>
+            <div class="text-right">
+                <p id="week-pct" class="text-[#C8B3F6] font-headline font-extrabold text-2xl">68%</p>
+                <p class="text-on-surface-variant text-xs">of goal</p>
+            </div>
+        </div>
+        <!-- Progress bar -->
+        <div class="relative h-3 bg-[#111224] rounded-full overflow-hidden">
+            <div id="week-bar" class="h-full progress-shimmer rounded-full transition-all duration-700" style="width:68%"></div>
+        </div>
+        <div class="flex items-center justify-between">
+            <p class="text-on-surface-variant text-xs">₹<span id="week-remaining">3,800</span> more to unlock this week's badge</p>
+            <span class="text-lg" id="week-badge-preview">🏅</span>
+        </div>
+    </section>
+
+    <!-- ── BADGES ── -->
+    <section class="slide-up-4 space-y-4">
+        <div class="flex items-center justify-between">
+            <h3 class="font-headline font-extrabold text-xl text-white">Badges</h3>
+            <p class="text-on-surface-variant text-xs"><span id="badges-earned">3</span> / 8 earned</p>
+        </div>
+        <div id="badges-grid" class="grid grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- ── MOTIVATION MESSAGE ── -->
+    <section class="bg-gradient-to-br from-[#2D1C7F] to-[#7546E8] rounded-[1.5rem] p-5 relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 blur-[40px] rounded-full pointer-events-none"></div>
+        <div class="relative z-10">
+            <p class="text-white/60 text-xs font-bold uppercase tracking-widest mb-2">💬 Daily Motivation</p>
+            <p id="motivation-text" class="font-headline font-bold text-lg text-white leading-snug"></p>
+        </div>
+    </section>
+
+    <!-- ── STREAK HISTORY (simplified) ── -->
+    <section class="space-y-3">
+        <h3 class="font-headline font-bold text-lg text-white">Recent Months</h3>
+        <div id="streak-history" class="space-y-2"></div>
+    </section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#191A2C]/60 backdrop-blur-xl rounded-t-[32px] shadow-[0px_-10px_40px_rgba(13,14,32,0.6)]">
+    <a class="flex flex-col items-center text-[#C9C4D4] opacity-70 px-5 py-2" href="../../index.html">
+        <span class="material-symbols-outlined text-[20px]">home_filled</span>
+        <span class="text-[10px] font-medium mt-1">Home</span>
+    </a>
+    <a class="flex flex-col items-center text-[#C9C4D4] opacity-70 px-5 py-2" href="../wallet/wallet.html">
+        <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+        <span class="text-[10px] font-medium mt-1">Wealth</span>
+    </a>
+    <a class="flex flex-col items-center bg-gradient-to-tr from-[#2D1C7F] to-[#7546E8] text-white rounded-full px-5 py-2" href="#">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1">local_fire_department</span>
+        <span class="text-[10px] font-medium mt-1">Streaks</span>
+    </a>
+    <a class="flex flex-col items-center text-[#C9C4D4] opacity-70 px-5 py-2" href="../calendar/calendar.html">
+        <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+        <span class="text-[10px] font-medium mt-1">Budget</span>
+    </a>
+</nav>
+
+<script src="../../assets/js/app.js"></script>
+<script>
+// ── State (localStorage-backed) ───────────────────────────────────────────────
+const STORAGE_KEY = 'autopilot_streaks';
+
+function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch(e){ return null; }
+}
+function saveState(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+
+function freshState() {
+    const today = todayStr();
+    return {
+        currentStreak: 7,
+        bestStreak: 21,
+        lastCheckin: null,  // null = not checked in today
+        weekSaved: 8200,
+        weekTarget: 12000,
+        checkinDays: buildDefaultWeek(), // array of 7 bools, Mon-Sun
+        badges: { fire3:true, fire7:true, weekly1:true, saver10k:false, streak14:false, nospend:false, goalhit:false, monthly:false }
+    };
+}
+
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+
+function buildDefaultWeek() {
+    // Mon=done, Tue=done, Wed=done, Thu=done, Fri=done, Sat=done, Sun=today(pending)
+    const today = new Date().getDay(); // 0=Sun,1=Mon,...
+    const days = [false,false,false,false,false,false,false];
+    const offset = today === 0 ? 6 : today - 1; // Mon=0...Sun=6
+    for(let i=0; i<offset; i++) days[i] = true;
+    return days;
+}
+
+let state = loadState() || freshState();
+if (!state.checkinDays) state.checkinDays = buildDefaultWeek();
+
+// ── Render week dots ──────────────────────────────────────────────────────────
+function renderWeekDots() {
+    const labels = ['M','T','W','T','F','S','S'];
+    const today = new Date().getDay();
+    const todayIdx = today === 0 ? 6 : today - 1;
+    const container = document.getElementById('week-dots');
+    container.innerHTML = labels.map((l, i) => {
+        let cls = '';
+        if (i < todayIdx) cls = state.checkinDays[i] ? 'done' : 'missed';
+        else if (i === todayIdx) cls = state.lastCheckin === todayStr() ? 'done' : 'today';
+        else cls = 'future';
+        return `<div class="flex flex-col items-center gap-1">
+            <div class="day-dot ${cls}">${cls==='done'?'✓':l}</div>
+            <span class="text-[9px] text-on-surface-variant/60 font-bold">${l}</span>
+        </div>`;
+    }).join('');
+}
+
+// ── Render check-in button ────────────────────────────────────────────────────
+function renderCheckin() {
+    const done = state.lastCheckin === todayStr();
+    document.getElementById('checkin-done').classList.toggle('hidden', !done);
+    document.getElementById('checkin-pending').classList.toggle('hidden', done);
+}
+
+// ── Check-in action ───────────────────────────────────────────────────────────
+function doCheckin() {
+    state.lastCheckin = todayStr();
+    state.currentStreak++;
+    if (state.currentStreak > state.bestStreak) state.bestStreak = state.currentStreak;
+    const today = new Date().getDay();
+    const todayIdx = today === 0 ? 6 : today - 1;
+    state.checkinDays[todayIdx] = true;
+    state.weekSaved = Math.min(state.weekTarget, state.weekSaved + Math.floor(Math.random()*800+400));
+
+    // Check badge unlocks
+    if (state.currentStreak >= 3) state.badges.fire3 = true;
+    if (state.currentStreak >= 7) state.badges.fire7 = true;
+    if (state.currentStreak >= 14) state.badges.streak14 = true;
+
+    saveState(state);
+    renderAll();
+    // Pop the counter
+    const el = document.getElementById('streak-count');
+    el.classList.remove('pop-in');
+    void el.offsetWidth;
+    el.classList.add('pop-in');
+}
+
+// ── Render progress bar ───────────────────────────────────────────────────────
+function renderProgress() {
+    const pct = Math.round(state.weekSaved / state.weekTarget * 100);
+    document.getElementById('week-saved').innerText = state.weekSaved.toLocaleString('en-IN');
+    document.getElementById('week-target').innerText = state.weekTarget.toLocaleString('en-IN');
+    document.getElementById('week-pct').innerText = pct + '%';
+    document.getElementById('week-bar').style.width = Math.min(pct,100) + '%';
+    const remaining = Math.max(0, state.weekTarget - state.weekSaved);
+    document.getElementById('week-remaining').innerText = remaining.toLocaleString('en-IN');
+    document.getElementById('week-badge-preview').innerText = pct >= 100 ? '🏆' : pct >= 75 ? '🥇' : '🏅';
+}
+
+// ── Render badges ─────────────────────────────────────────────────────────────
+const BADGE_DEFS = [
+    { key:'fire3',   emoji:'🔥', name:'3-Day Streak',  desc:'3 days in a row' },
+    { key:'fire7',   emoji:'🔥', name:'Week Warrior',  desc:'7-day streak' },
+    { key:'weekly1', emoji:'🏅', name:'Week 1 Done',   desc:'First weekly goal' },
+    { key:'saver10k',emoji:'💰', name:'₹10K Saver',    desc:'Save ₹10K in a week' },
+    { key:'streak14',emoji:'⚡', name:'2-Week Streak',  desc:'14 days straight' },
+    { key:'nospend', emoji:'🧊', name:'No-Spend Day',  desc:'Zero spend day' },
+    { key:'goalhit', emoji:'🎯', name:'Goal Hit',       desc:'Hit your monthly goal' },
+    { key:'monthly', emoji:'📅', name:'Month Master',  desc:'30-day streak' },
+];
+
+function renderBadges() {
+    const earned = BADGE_DEFS.filter(b => state.badges[b.key]).length;
+    document.getElementById('badges-earned').innerText = earned;
+    document.getElementById('badges-grid').innerHTML = BADGE_DEFS.map(b => {
+        const isEarned = state.badges[b.key];
+        return `<div class="badge-card ${isEarned ? 'earned' : 'locked'}">
+            <span class="text-3xl">${b.emoji}</span>
+            <p class="text-white font-bold text-[11px] leading-tight">${b.name}</p>
+            ${isEarned ? '<span class="text-[9px] text-[#C8B3F6] font-bold">EARNED</span>' : '<span class="text-[9px] text-on-surface-variant">LOCKED</span>'}
+        </div>`;
+    }).join('');
+}
+
+// ── Motivation messages ───────────────────────────────────────────────────────
+const MOTIVATIONS = [
+    "Your future self will thank you for every rupee saved today. 💸",
+    "7 days strong. Most people quit at 3. You're not most people. 🔥",
+    "Consistency beats intensity. You're building real wealth. 💪",
+    "Small savings compound into big freedom. Keep going. 🚀",
+    "The best time to save was yesterday. The second best is right now. ⏰",
+    "You're in the top 10% of people who actually track their money. 🏆",
+    "Every check-in is a vote for the person you want to become. ✅",
+];
+
+function renderMotivation() {
+    const idx = (new Date().getDay() + state.currentStreak) % MOTIVATIONS.length;
+    document.getElementById('motivation-text').innerText = MOTIVATIONS[idx];
+}
+
+// ── Streak history ────────────────────────────────────────────────────────────
+const HISTORY = [
+    { month: 'March 2026', saved: 18200, goal: 15000, win: true },
+    { month: 'February 2026', saved: 22500, goal: 15000, win: true },
+    { month: 'January 2026', saved: 14200, goal: 15000, win: false },
+];
+
+function renderHistory() {
+    document.getElementById('streak-history').innerHTML = HISTORY.map(h => {
+        const pct = Math.min(100, Math.round(h.saved/h.goal*100));
+        return `<div class="bg-[#1D1E31] border border-[#474552]/20 rounded-2xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-xl">${h.win ? '✅' : '❌'}</span>
+                <div>
+                    <p class="text-white font-semibold text-sm">${h.month}</p>
+                    <p class="text-on-surface-variant text-xs">₹${h.saved.toLocaleString('en-IN')} saved</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="${h.win ? 'text-green-400' : 'text-red-400'} font-headline font-bold text-sm">${pct}%</p>
+                <p class="text-on-surface-variant text-xs">of goal</p>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ── Master render ─────────────────────────────────────────────────────────────
+function renderAll() {
+    document.getElementById('streak-count').innerText = state.currentStreak;
+    document.getElementById('streak-best').innerText = state.bestStreak;
+    renderWeekDots();
+    renderCheckin();
+    renderProgress();
+    renderBadges();
+    renderMotivation();
+    renderHistory();
+}
+
+document.addEventListener('DOMContentLoaded', renderAll);
+</script>
+</body>
+</html>

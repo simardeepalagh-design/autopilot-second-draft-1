@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Transactions - AUTOPILOT</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <script>
+        window.tailwindConfig = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed-variant": "#453797",
+                        "surface-container": "#1d1e31",
+                        "tertiary-container": "#37255e",
+                        "surface-container-high": "#27283c",
+                        "on-primary-container": "#978bef",
+                        "background": "#111224",
+                        "tertiary-fixed-dim": "#d1bcff",
+                        "on-secondary-fixed-variant": "#5211c5",
+                        "primary-container": "#2D1C7F",
+                        "on-tertiary-fixed": "#220e48",
+                        "on-surface-variant": "#c9c4d4",
+                        "on-primary-fixed": "#180064",
+                        "surface-container-lowest": "#0b0c1e",
+                        "on-tertiary-fixed-variant": "#4e3d76",
+                        "inverse-surface": "#e1e0fa",
+                        "primary": "#c7bfff",
+                        "tertiary": "#d1bcff",
+                        "surface-variant": "#323347",
+                        "on-secondary-fixed": "#21005d",
+                        "on-secondary-container": "#bea8ff",
+                        "on-secondary": "#390093",
+                        "surface": "#111224",
+                        "secondary": "#cebdff",
+                        "on-surface": "#e1e0fa",
+                        "surface-container-low": "#191a2c",
+                        "outline-variant": "#474552",
+                        "on-primary": "#2e1d80",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#cebdff",
+                        "primary-fixed-dim": "#c7bfff",
+                        "surface-tint": "#c7bfff",
+                        "secondary-fixed": "#e8ddff",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#eaddff",
+                        "secondary-container": "#5211c5",
+                        "on-background": "#e1e0fa",
+                        "on-tertiary-container": "#a18dce",
+                        "surface-container-highest": "#323347",
+                        "primary-fixed": "#e5deff",
+                        "on-tertiary": "#37265e",
+                        "outline": "#928f9d",
+                        "inverse-on-surface": "#2e2f42",
+                        "surface-dim": "#111224",
+                        "inverse-primary": "#5d50b0",
+                        "surface-bright": "#37374c",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        };
+        tailwind.config = window.tailwindConfig;
+    </script>
+</head>
+<body class="font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#111224] dark:bg-[#111224] flex items-center justify-between px-6 h-16 w-full shadow-none no-border">
+<div class="flex items-center gap-4">
+<button class="text-[#C8B3F6] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-manrope font-bold tracking-tight text-xl text-[#C8B3F6]">Transactions</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="User" data-alt="Close up portrait of a young professional with soft lighting and a minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOCwDD0FBh063k9JhfhC1vlKAA4fMT5rruv7lYxXDwn6Xb4E97zU2JFa5watdEcQZPv_Yx8lbMQdRhWaWpxD6JhAu5fIntCpEo--osryWyitVVttIOlzE3uVQvA-82TSPZ-GGBxviIj7Q35soDrZQoiQ7uRfu7_YEuALfkay35SNcjWEZGsBIPopggnfFv7WSPKhzfi_y9s_UXJg7ad_m3LbOxDUUpHV9GGppeewwG0pKOHrh8er5A8C3VT58NJYxRUdyCV9x2ixhs"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-lg mx-auto min-h-screen">
+<!-- Transaction Summary Highlight (Premium Card) -->
+<section class="mb-8">
+<div class="bg-[#C8B3F6] rounded-xl p-6 shadow-[0px_20px_40px_rgba(13,14,32,0.6)] flex flex-col gap-1">
+<span class="text-[#21005D] font-headline text-xs font-bold uppercase tracking-widest opacity-70">Total Spend • October</span>
+<div class="flex justify-between items-end">
+<h2 class="text-[#21005D] font-headline text-3xl font-extrabold tracking-tight">₹1,03,598.00</h2>
+<span class="text-[#21005D] font-bold text-sm bg-white/30 px-3 py-1 rounded-full flex items-center gap-1">
+                        12% 📈
+                    </span>
+</div>
+</div>
+</section>
+<!-- Filters -->
+<nav class="mb-8 overflow-x-auto no-scrollbar flex items-center gap-3 py-2">
+<button class="bg-gradient-to-tr from-[#2D1C7F] to-[#7546E8] text-white px-6 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap active:scale-95 duration-200">
+                All
+            </button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap hover:opacity-80 transition-opacity border border-outline-variant/10">
+                Income
+            </button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap hover:opacity-80 transition-opacity border border-outline-variant/10">
+                Expense
+            </button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap hover:opacity-80 transition-opacity border border-outline-variant/10">
+                Category
+            </button>
+</nav>
+<!-- Transaction List -->
+<div id="activity-list" class="space-y-6">
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#191A2C]/60 backdrop-blur-xl rounded-t-[32px] shadow-[0px_-10px_40px_rgba(13,14,32,0.6)]">
+<a class="flex flex-col items-center justify-center text-[#C9C4D4] px-5 py-2 hover:text-[#C8B3F6] transition-colors active:scale-90 duration-300" href="../../index.html">
+<span class="material-symbols-outlined">home_app_logo</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#C9C4D4] px-5 py-2 hover:text-[#C8B3F6] transition-colors active:scale-90 duration-300" href="../wallet/wallet.html">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Wallet</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-tr from-[#2D1C7F] to-[#7546E8] text-white rounded-full px-5 py-2 active:scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#C9C4D4] px-5 py-2 hover:text-[#C8B3F6] transition-colors active:scale-90 duration-300" href="../calendar/calendar.html">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-manrope text-[10px] font-semibold uppercase tracking-wider mt-1">Budget</span>
+</a>
+</nav>
+<script src="../../assets/js/app.js"></script>
+<script>
+    async function renderActivity() {
+        const container = document.getElementById('activity-list');
+        if (!container) return;
+
+        container.innerHTML = '<div class="flex justify-center items-center py-16"><span class="material-symbols-outlined animate-spin text-primary text-3xl">progress_activity</span></div>';
+
+        try {
+            const data = await apiFetch('/transactions?limit=50');
+            const transactions = data.transactions || [];
+
+            if (transactions.length === 0) {
+                container.innerHTML = '<p class="text-on-surface-variant text-center py-8">No transactions found.</p>';
+                return;
+            }
+
+            const grouped = {};
+            transactions.forEach(t => {
+                const dateKey = new Date(t.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+                if (!grouped[dateKey]) grouped[dateKey] = [];
+                grouped[dateKey].push(t);
+            });
+
+            container.innerHTML = Object.entries(grouped).map(([date, items]) => `
+                <div class="space-y-4">
+                    <h3 class="text-on-surface-variant font-headline text-xs font-bold uppercase tracking-widest px-1">${date}</h3>
+                    ${items.map(item => `
+                        <div class="bg-surface-container-low rounded-xl p-4 flex items-center justify-between group hover:bg-surface-container transition-colors">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-[#C8B3F6]">
+                                    <span class="material-symbols-outlined">${categoryIcon(item.category)}</span>
+                                </div>
+                                <div>
+                                    <p class="text-on-surface font-semibold text-base">${item.title}</p>
+                                    <p class="text-on-surface-variant text-xs">${item.category}${item.merchantName ? ' • ' + item.merchantName : ''}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="${item.type === 'expense' ? 'text-error' : 'text-[#4ADE80]'} font-headline font-bold text-lg">
+                                    ${item.type === 'expense' ? '-' : '+'}${formatINR(item.amount)}
+                                </p>
+                                <span class="material-symbols-outlined text-on-surface-variant text-sm opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        } catch (e) {
+            console.error('Failed to load transactions:', e);
+            // Fallback to cached userData
+            const items = userData.recentActivity || [];
+            container.innerHTML = items.length
+                ? `<div class="space-y-4">${items.map(item => `
+                    <div class="bg-surface-container-low rounded-xl p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-[#C8B3F6]">
+                                <span class="material-symbols-outlined">${item.icon || 'category'}</span>
+                            </div>
+                            <div>
+                                <p class="text-on-surface font-semibold text-base">${item.title}</p>
+                                <p class="text-on-surface-variant text-xs">${item.category}</p>
+                            </div>
+                        </div>
+                        <p class="${item.amount < 0 ? 'text-error' : 'text-[#4ADE80]'} font-headline font-bold text-lg">${item.amount < 0 ? '-' : '+'}${formatINR(Math.abs(item.amount))}</p>
+                    </div>`).join('')}</div>`
+                : '<p class="text-on-surface-variant text-center py-8">No transactions available offline.</p>';
+        }
+    }
+    document.addEventListener('DOMContentLoaded', renderActivity);
+</script>
+</body></html>

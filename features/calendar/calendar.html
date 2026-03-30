@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Autopilot - Budget Calendar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <script id="tailwind-config">
+        window.tailwindConfig = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#2d1c7f",
+                        "surface-container-low": "#191a2c",
+                        "surface-container-high": "#27283c",
+                        "on-surface-variant": "#c9c4d4"
+                    },
+                    fontFamily: { "headline": ["Manrope"], "body": ["Inter"] },
+                    borderRadius: { "full": "9999px" }
+                }
+            }
+        };
+        tailwind.config = window.tailwindConfig;
+    </script>
+    <style>
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="min-h-screen pb-32 bg-[#111224] text-[#e1e0fa] font-body selection:bg-primary/30">
+
+<header class="w-full top-0 sticky bg-[#111224] z-50 bg-gradient-to-b from-[#191A2C] to-transparent">
+    <div class="flex justify-between items-center px-6 py-4 w-full">
+        <div class="flex items-center gap-3">
+            <button onclick="window.location.href='../../index.html'" class="text-[#C8B3F6] scale-95 active:scale-90 transition-transform">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <h1 class="font-manrope font-bold text-xl tracking-tight text-[#C8B3F6]">Autopilot</h1>
+        </div>
+        <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-[#C8B3F6]/20">
+            <img alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApZx2FIwgG8YnDFLQHltwVQCiQoyBjOj4Y1sjFmATClOK1i-C1V8S83DVlhyOleekK30SdCxExremIeGzBExJyoDXrVc8bvfPptEA0PxlVd97L0GmRTjPBWk4WNga3rw7tjbPeMaM4n0ujHxBH9O_cav6c9vUZ3RItIAtEdm5i2EUE5nad71LZ8KNazN9yXMtjNiulIYhJNILfmRHJj_mwFcDPPjeiFPYYKA1tILUkY7MUABLWHOlhonpHTjpyW7eSUtg-4k8Sz2Cx" class="w-full h-full object-cover">
+        </div>
+    </div>
+</header>
+
+<main class="px-6 space-y-8 max-w-2xl mx-auto">
+    <section class="space-y-2 pt-4">
+        <div class="flex justify-between items-end">
+            <div>
+                <p class="font-label text-on-surface-variant text-xs uppercase tracking-[0.2em]">Current Period</p>
+                <h2 class="font-headline font-extrabold text-3xl text-white mt-1">October 2026</h2>
+            </div>
+            <div class="text-right">
+                <p class="font-label text-on-surface-variant text-xs uppercase tracking-[0.2em]">Total Spend</p>
+                <p id="total-spend" class="font-headline font-bold text-2xl text-primary">₹0</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-surface-container-low p-6 rounded-lg space-y-6">
+        <div class="flex items-center justify-between text-on-surface-variant font-semibold text-xs uppercase tracking-widest px-1">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="calendar-days" class="calendar-grid">
+            <!-- Dynamic Calendar Days -->
+        </div>
+    </section>
+
+    <section class="space-y-6">
+        <div class="flex items-center justify-between">
+            <h3 class="font-headline font-bold text-lg text-white">Fixed Payments</h3>
+            <span class="text-xs text-primary font-semibold uppercase tracking-widest">3 Recurring</span>
+        </div>
+        <div class="grid gap-4">
+            <div class="bg-[#C8B3F6] p-6 rounded-lg flex justify-between items-center group hover:scale-[1.02] transition-transform duration-300">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-[#21005D]/10 rounded-full flex items-center justify-center text-2xl">🏠</div>
+                    <div>
+                        <p class="font-headline font-extrabold text-[#21005D]">Rent</p>
+                        <p class="text-[10px] font-bold text-[#21005D]/60 uppercase tracking-tighter">Due on Oct 11</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="font-headline font-black text-xl text-[#21005D]">₹25,000</p>
+                    <span class="bg-[#21005D]/10 px-2 py-0.5 rounded-full text-[9px] font-bold text-[#21005D]">PAID 📈</span>
+                </div>
+            </div>
+            <div class="bg-surface-container-high/40 p-5 rounded-lg flex justify-between items-center border border-outline-variant/10">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-surface-container-highest rounded-full flex items-center justify-center text-xl">🛡️</div>
+                    <div>
+                        <p class="font-headline font-bold text-white">Insurance</p>
+                        <p class="text-[10px] font-medium text-on-surface-variant uppercase tracking-widest">Monthly Premium</p>
+                    </div>
+                </div>
+                <p class="font-headline font-bold text-lg text-on-surface">₹5,000</p>
+            </div>
+            <div class="bg-surface-container-high/40 p-5 rounded-lg flex justify-between items-center border border-outline-variant/10">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-surface-container-highest rounded-full flex items-center justify-center text-xl">⚡</div>
+                    <div>
+                        <p class="font-headline font-bold text-white">Electricity</p>
+                        <p class="text-[10px] font-medium text-on-surface-variant uppercase tracking-widest">Utility Bill</p>
+                    </div>
+                </div>
+                <p class="font-headline font-bold text-lg text-on-surface">₹2,500</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-gradient-to-br from-[#2D1C7F] to-[#7546E8] p-6 rounded-lg text-white relative overflow-hidden">
+        <div class="relative z-10 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] opacity-80">Smart Insight</p>
+            <p class="font-headline text-lg font-medium leading-tight">You saved ₹12,400 more than last month. <br/>Keep it up! 🚀</p>
+        </div>
+        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 blur-[50px] rounded-full"></div>
+    </div>
+</main>
+
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-[#191A2C]/60 backdrop-blur-xl rounded-t-[32px] shadow-[0px_-20px_40px_rgba(13,14,32,0.6)]">
+    <a class="flex flex-col items-center justify-center text-[#C9C4D4] opacity-50 px-5 py-2 hover:text-[#C8B3F6] transition-colors" href="../../index.html">
+        <span class="material-symbols-outlined mb-1">home</span>
+        <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#C9C4D4] opacity-50 px-5 py-2 hover:text-[#C8B3F6] transition-colors" href="../wallet/wallet.html">
+        <span class="material-symbols-outlined mb-1">account_balance_wallet</span>
+        <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Wealth</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#C9C4D4] opacity-50 px-5 py-2 hover:text-[#C8B3F6] transition-colors" href="../streaks/streaks.html">
+        <span class="material-symbols-outlined mb-1">receipt_long</span>
+        <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Streaks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#2D1C7F] to-[#7546E8] text-white rounded-full px-5 py-2" href="#">
+        <span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+        <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Budget</span>
+    </a>
+</nav>
+
+<script src="../../assets/js/app.js"></script>
+<script>
+    async function renderCalendar() {
+        const container = document.getElementById('calendar-days');
+        const spendEl = document.getElementById('total-spend');
+        if (!container) return;
+
+        try {
+            const now = new Date();
+            const data = await apiFetch(`/budget?month=${now.getMonth() + 1}&year=${now.getFullYear()}`);
+
+            // Update header
+            const headerEl = document.querySelector('h2');
+            if (headerEl) headerEl.innerText = data.month || `${now.toLocaleString('default', {month: 'long'})} ${now.getFullYear()}`;
+            if (spendEl) spendEl.innerText = formatINR(data.monthlyTotal?.expense || 0);
+
+            // Build spending map: day -> total expense
+            const spending = {};
+            const grouped = data.groupedByDate || {};
+            Object.entries(grouped).forEach(([dateKey, txns]) => {
+                const day = new Date(dateKey).getDate();
+                const dayTotal = txns.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+                if (dayTotal > 0) spending[day] = dayTotal;
+            });
+
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            let html = '';
+            for (let i = 0; i < firstDay; i++) html += '<div class="aspect-square"></div>';
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const hasSpend = spending[d];
+                if (hasSpend) {
+                    const isHigh = hasSpend > 5000;
+                    html += `<div class="aspect-square ${isHigh ? 'bg-[#C8B3F6]' : 'bg-surface-container-high'} rounded-2xl flex flex-col items-center justify-center p-1 border border-outline-variant/10 shadow-sm cursor-pointer hover:scale-105 transition-transform">
+                        <span class="text-[10px] ${isHigh ? 'text-on-secondary-fixed' : 'text-on-surface-variant'} font-bold">${d}</span>
+                        <span class="text-[9px] ${isHigh ? 'text-on-secondary-fixed' : 'text-primary'} font-black">₹${Math.round(hasSpend/1000*10)/10}k</span>
+                    </div>`;
+                } else {
+                    html += `<div class="aspect-square bg-surface-container-lowest/50 rounded-2xl flex items-center justify-center opacity-30"><span class="text-[10px]">${d}</span></div>`;
+                }
+            }
+            container.innerHTML = html;
+        } catch (e) {
+            console.warn('Calendar API failed, using static data:', e.message);
+            // Static fallback
+            const year = 2026, month = 9;
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const spending = { 1: 450, 2: 1200, 5: 890, 8: 3400, 11: 25000, 14: 620, 16: 1100, 19: 4200, 23: 2500, 27: 150 };
+            let html = '';
+            for (let i = 0; i < firstDay; i++) html += '<div class="aspect-square"></div>';
+            for (let d = 1; d <= daysInMonth; d++) {
+                const hasSpend = spending[d];
+                if (hasSpend) {
+                    const isHigh = hasSpend > 5000;
+                    html += `<div class="aspect-square ${isHigh ? 'bg-[#C8B3F6]' : 'bg-surface-container-high'} rounded-2xl flex flex-col items-center justify-center p-1 border border-outline-variant/10"><span class="text-[10px] ${isHigh ? 'text-on-secondary-fixed' : 'text-on-surface-variant'} font-bold">${d}</span><span class="text-[9px] ${isHigh ? 'text-on-secondary-fixed' : 'text-primary'} font-black">₹${hasSpend}</span></div>`;
+                } else {
+                    html += `<div class="aspect-square bg-surface-container-lowest/50 rounded-2xl flex items-center justify-center opacity-30"><span class="text-[10px]">${d}</span></div>`;
+                }
+            }
+            container.innerHTML = html;
+            if (spendEl) spendEl.innerText = formatINR(103598);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', renderCalendar);
+</script>
+</body>
+</html>

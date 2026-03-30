@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Recommended Cards | Autopilot</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <script id="tailwind-config">
+        window.tailwindConfig = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#2d1c7f",
+                        "on-primary-container": "#978bef",
+                        "surface-container-high": "#27283c",
+                        "surface-container-low": "#191a2c",
+                        "on-surface-variant": "#c9c4d4",
+                        "secondary-fixed": "#e8ddff",
+                        "on-secondary-fixed": "#21005d"
+                    },
+                    fontFamily: { "headline": ["Manrope"], "body": ["Inter"] },
+                    borderRadius: { "full": "9999px" }
+                }
+            }
+        };
+        tailwind.config = window.tailwindConfig;
+    </script>
+    <style>
+        .glass-effect { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+        .comparison-table th { 
+            padding-top: 1rem; padding-bottom: 1rem; padding-left: 0.5rem; padding-right: 0.5rem;
+            text-align: left; font-size: 0.75rem; line-height: 1rem; text-transform: uppercase;
+            letter-spacing: 0.1em; color: #c9c4d4; font-weight: 700; border-bottom-width: 1px;
+            border-color: rgba(71, 69, 82, 0.1);
+        }
+        .comparison-table td { 
+            padding-top: 1rem; padding-bottom: 1rem; padding-left: 0.5rem; padding-right: 0.5rem;
+            font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: #e1e0fa;
+            border-bottom-width: 1px; border-color: rgba(71, 69, 82, 0.05);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30 selection:text-primary min-h-screen pb-32 bg-[#111224] text-[#e1e0fa]">
+
+<header class="w-full top-0 sticky bg-[#111224] bg-gradient-to-b from-[#191A2C] to-transparent z-50">
+    <div class="flex justify-between items-center px-6 py-4 w-full">
+        <div class="flex items-center gap-4">
+            <button onclick="window.location.href='../../index.html'" class="text-[#C8B3F6] hover:opacity-80 scale-95 active:scale-90 transition-transform">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <h1 class="font-headline font-bold text-xl tracking-tight text-[#C8B3F6]">Autopilot</h1>
+        </div>
+        <div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden">
+            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI8M0oFQWt1M2a39JtsCW4IN1IP6PbMRjldSrJVSOo5Ntft2RPEK-2xNtReKtUKJik4KP-zWPil0Y-KVOpwMrOT3LbNldjLWpmx5Z4VpnrYfM94JIqwUEqChTk87OpgUqQ90cj3NN8LwAQykdqHFme_w-1yRT50mgCCCZ6M1uNEOxpw3WYvgHFJRudD-Ur7bpO_pEDnY4-U7m05frrieOOY3Z0-ecTMT-U1whqBTrLJ0NesRGhJOOPRYefrCD372SqUbOn7FBTV891">
+        </div>
+    </div>
+</header>
+
+<main class="px-6 max-w-2xl mx-auto pt-8 space-y-10">
+    <section>
+        <h2 class="text-on-surface font-headline font-extrabold text-4xl mb-2 tracking-tight text-white">Recommended Cards</h2>
+        <p class="text-on-surface-variant text-sm flex items-center gap-2">
+            <span class="material-symbols-outlined text-xs">info</span>
+            Based on your income of ₹1,45,000 and travel spending
+        </p>
+    </section>
+
+    <!-- Featured Card -->
+    <section class="bg-[#C8B3F6] rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden group">
+        <div class="absolute -right-20 -top-20 w-64 h-64 bg-white/10 rounded-full blur-3xl transition-transform group-hover:scale-110"></div>
+        <div class="relative z-10 flex flex-col h-full">
+            <div class="flex justify-between items-start mb-6">
+                <span class="bg-[#21005D] text-white text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest">Best For You</span>
+                <span class="material-symbols-outlined text-[#21005D]">volume_up</span>
+            </div>
+            <div class="mb-12">
+                <h3 class="text-[#21005D] font-headline font-black text-4xl mb-1">HDFC Infinia</h3>
+                <p class="text-[#21005D]/60 text-xs font-bold uppercase tracking-widest">Metal Edition</p>
+            </div>
+            <div class="flex items-end justify-between">
+                <div class="flex gap-10">
+                    <div>
+                        <p class="text-[#21005D]/40 text-[10px] font-bold uppercase tracking-widest mb-1">Rewards</p>
+                        <p class="text-[#21005D] font-headline font-extrabold text-xl">5X Points</p>
+                    </div>
+                    <div>
+                        <p class="text-[#21005D]/40 text-[10px] font-bold uppercase tracking-widest mb-1">Travel</p>
+                        <p class="text-[#21005D] font-headline font-extrabold text-xl">Global Lounge</p>
+                    </div>
+                </div>
+                <button class="bg-[#21005D] text-white px-8 py-4 rounded-3xl font-bold text-sm shadow-xl active:scale-95 transition-transform">Apply Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Savings Insight -->
+    <section class="bg-surface-container-high p-6 rounded-3xl border border-outline-variant/10 flex items-center gap-6">
+        <div class="w-16 h-16 rounded-2xl bg-primary-container/30 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-3xl">savings</span>
+        </div>
+        <div>
+            <p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Potential Savings</p>
+            <p class="text-on-surface font-headline font-extrabold text-2xl text-white">₹42,000 / year</p>
+            <p class="text-on-surface-variant text-[11px] leading-relaxed mt-2 opacity-70">By switching to the Infinia, your current travel spend of ₹35k/mo would yield significant value back via reward points.</p>
+        </div>
+    </section>
+
+    <!-- Travel Insights Inline -->
+    <section class="bg-surface-container-low p-6 rounded-3xl border border-outline-variant/5 flex items-start gap-4">
+        <span class="material-symbols-outlined text-primary">flight_takeoff</span>
+        <div>
+            <p class="text-on-surface font-bold text-lg text-white">Priority Pass™ Included</p>
+            <p class="text-on-surface-variant text-sm mt-1 leading-relaxed">Unlimited access to 1300+ lounges across the globe for you and your add-on members.</p>
+        </div>
+    </section>
+
+    <section class="space-y-6">
+        <h3 class="text-on-surface font-headline font-bold text-2xl text-white">More Tailored Matches</h3>
+        <div class="grid gap-4">
+            <div class="bg-surface-container-high p-6 rounded-3xl flex items-center justify-between border border-outline-variant/5 hover:scale-[1.02] transition-transform">
+                <div class="flex items-center gap-6">
+                    <div class="w-20 h-12 bg-gradient-to-br from-[#E1E0FA] to-[#C8B3F6] rounded-lg shadow-sm"></div>
+                    <div>
+                        <p class="text-on-surface font-headline font-extrabold text-lg text-white">Amex Platinum <span class="material-symbols-outlined text-sm text-[#C8B3F6]" style="font-variation-settings: 'FILL' 1;">verified</span></p>
+                        <div class="flex gap-4 mt-2">
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase flex items-center gap-1"><span class="material-symbols-outlined text-xs">concierge</span> Concierge Service</span>
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase flex items-center gap-1"><span class="material-symbols-outlined text-xs">card_giftcard</span> ₹10,000 Travel Credit</span>
+                        </div>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+            </div>
+            <div class="bg-surface-container-high p-6 rounded-3xl flex items-center justify-between border border-outline-variant/5 hover:scale-[1.02] transition-transform">
+                <div class="flex items-center gap-6">
+                    <div class="w-20 h-12 bg-black rounded-lg shadow-sm flex items-center justify-center">
+                        <span class="text-[8px] font-black text-amber-500">amazon pay</span>
+                    </div>
+                    <div>
+                        <p class="text-on-surface font-headline font-extrabold text-lg text-white">ICICI Amazon Pay</p>
+                        <div class="flex gap-4 mt-2">
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase flex items-center gap-1"><span class="material-symbols-outlined text-xs">money</span> 5% Cashback</span>
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase flex items-center gap-1"><span class="material-symbols-outlined text-xs">restaurant</span> 15% Dining</span>
+                        </div>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Side-by-Side Comparison -->
+    <section class="space-y-6">
+        <h3 class="text-on-surface font-headline font-bold text-2xl text-white">Side-by-Side Comparison</h3>
+        <div class="overflow-x-auto no-scrollbar">
+            <table class="w-full comparison-table min-w-[500px]">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th class="text-primary font-black">HDFC Infinia</th>
+                        <th>Amex Platinum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Annual Fee</td>
+                        <td class="text-white">₹12,500 + GST</td>
+                        <td>₹60,000 + GST</td>
+                    </tr>
+                    <tr>
+                        <td>Base Reward Rate</td>
+                        <td class="text-white">3.3%</td>
+                        <td>2.5%</td>
+                    </tr>
+                    <tr>
+                        <td>Lounge Policy</td>
+                        <td class="text-white">Unlimited (PP)</td>
+                        <td>Unlimited (Centurion)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-[#191A2C]/60 backdrop-blur-xl rounded-t-[32px] shadow-[0px_-20px_40px_rgba(13,14,32,0.6)]">
+    <a class="flex flex-col items-center justify-center text-[#C9C4D4] opacity-50 px-5 py-2 hover:text-[#C8B3F6] transition-colors" href="../../index.html">
+        <span class="material-symbols-outlined mb-1">home</span>
+        <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#C9C4D4] opacity-50 px-5 py-2 hover:text-[#C8B3F6] transition-colors" href="../wallet/wallet.html">
+        <span class="material-symbols-outlined mb-1">account_balance_wallet</span>
+        <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Wealth</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#C9C4D4] opacity-50 px-5 py-2 hover:text-[#C8B3F6] transition-colors" href="../streaks/streaks.html">
+        <span class="material-symbols-outlined mb-1">receipt_long</span>
+        <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Streaks</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-[#C9C4D4] opacity-50 px-5 py-2 hover:text-[#C8B3F6] transition-colors" href="../calendar/calendar.html">
+        <span class="material-symbols-outlined mb-1">calendar_month</span>
+        <span class="font-manrope text-[10px] font-semibold uppercase tracking-widest">Budget</span>
+    </a>
+</nav>
+
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
